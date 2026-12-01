@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ocean Catch Mania – Arcade Fishing Adventure</title>
+    <meta name="description" content="Ocean Catch Mania is a colorful underwater arcade fishing game. Cast a hook, drop a net, dodge sharks, and catch sea creatures in short, ad-free rounds.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --deep: #042433;
+            --abyss: #021820;
+            --lagoon: #0e7c99;
+            --foam: #e7f7fb;
+            --mist: #b7dbe6;
+            --sand: #f4c95d;
+            --coral: #ff6f61;
+            --kelp: #2ec4b6;
+            --ink: #073044;
+            --card: rgba(6, 40, 56, 0.72);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--foam);
+            background: var(--abyss);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        .sea {
+            min-height: 100vh;
+            position: relative;
+            overflow: hidden;
+            background:
+                radial-gradient(ellipse 80% 50% at 50% -10%, rgba(46, 196, 182, 0.35), transparent 55%),
+                radial-gradient(ellipse 40% 30% at 90% 20%, rgba(255, 111, 97, 0.18), transparent 50%),
+                radial-gradient(ellipse 50% 40% at 5% 70%, rgba(14, 124, 153, 0.45), transparent 55%),
+                linear-gradient(180deg, #0a6f8c 0%, #08445c 28%, #063246 62%, #042433 100%);
+        }
+
+        .rays,
+        .bubbles {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+        }
+
+        .rays {
+            background:
+                linear-gradient(115deg, transparent 42%, rgba(255, 255, 255, 0.05) 46%, transparent 52%),
+                linear-gradient(100deg, transparent 60%, rgba(255, 255, 255, 0.04) 64%, transparent 70%);
+            mask-image: linear-gradient(to bottom, black 0%, transparent 70%);
+        }
+
+        .bubbles span {
+            position: absolute;
+            bottom: -40px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            border: 1.5px solid rgba(231, 247, 251, 0.45);
+            background: rgba(255, 255, 255, 0.08);
+            animation: rise 14s linear infinite;
+        }
+
+        .bubbles span:nth-child(1) { left: 8%; width: 8px; height: 8px; animation-duration: 12s; }
+        .bubbles span:nth-child(2) { left: 22%; animation-delay: 2s; animation-duration: 16s; }
+        .bubbles span:nth-child(3) { left: 40%; width: 14px; height: 14px; animation-delay: 4s; }
+        .bubbles span:nth-child(4) { left: 63%; width: 7px; height: 7px; animation-delay: 1s; animation-duration: 11s; }
+        .bubbles span:nth-child(5) { left: 78%; animation-delay: 3s; animation-duration: 15s; }
+        .bubbles span:nth-child(6) { left: 90%; width: 12px; height: 12px; animation-delay: 6s; }
+
+        @keyframes rise {
+            0% { transform: translateY(0) scale(1); opacity: 0; }
+            10% { opacity: 0.7; }
+            100% { transform: translateY(-110vh) scale(1.15); opacity: 0; }
+        }
+
+        .wrap {
+            position: relative;
+            z-index: 1;
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 28px 22px 64px;
+        }
+
+        header.top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 36px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: 'Baloo 2', sans-serif;
+            font-weight: 700;
+            letter-spacing: 0.01em;
+        }
+
+        .mark {
+            width: 46px;
+            height: 46px;
+            border-radius: 16px;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(160deg, #1aa3c4, #0b5870);
+            border: 1px solid rgba(231, 247, 251, 0.35);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+        }
+
+        .mark svg {
+            width: 28px;
+            height: 28px;
+        }
+
+        .top a.quiet {
+            color: var(--foam);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            padding: 8px 14px;
+            border-radius: 999px;
+            border: 1px solid rgba(231, 247, 251, 0.28);
+            background: rgba(4, 36, 51, 0.28);
+        }
+
+        .top a.quiet:hover {
+            background: rgba(4, 36, 51, 0.5);
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: 1.35fr 0.8fr;
+            gap: 28px;
+            align-items: center;
+            margin-bottom: 42px;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--sand);
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            font-family: 'Baloo 2', sans-serif;
+            font-size: clamp(2.4rem, 5vw, 4.1rem);
+            line-height: 0.95;
+            font-weight: 800;
+            margin-bottom: 14px;
+        }
+
+        .lede {
+            color: var(--mist);
+            font-size: 1.08rem;
+            max-width: 38rem;
+            margin-bottom: 20px;
+        }
+
+        .chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 24px;
+        }
+
+        .chip {
+            background: rgba(4, 36, 51, 0.45);
+            border: 1px solid rgba(231, 247, 251, 0.22);
+            color: var(--foam);
+            border-radius: 999px;
+            padding: 6px 12px;
+            font-size: 0.82rem;
+            font-weight: 600;
+        }
+
+        .store {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(180deg, #ffe08a, #f4c95d 40%, #e0a82e);
+            color: #3a2a04;
+            text-decoration: none;
+            font-weight: 700;
+            padding: 14px 22px;
+            border-radius: 14px;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+        }
+
+        .store:hover {
+            transform: translateY(-2px);
+        }
+
+        .hero-card {
+            background: var(--card);
+            border: 1px solid rgba(231, 247, 251, 0.18);
+            border-radius: 28px;
+            padding: 22px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+        }
+
+        .hero-card h2 {
+            font-family: 'Baloo 2', sans-serif;
+            font-size: 1.35rem;
+            margin-bottom: 8px;
+        }
+
+        .hero-card p {
+            color: var(--mist);
+            font-size: 0.98rem;
+            margin-bottom: 14px;
+        }
+
+        .stat-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .stat {
+            background: rgba(2, 24, 32, 0.35);
+            border-radius: 14px;
+            padding: 12px;
+        }
+
+        .stat b {
+            display: block;
+            font-family: 'Baloo 2', sans-serif;
+            font-size: 1.05rem;
+            color: var(--sand);
+        }
+
+        .stat span {
+            color: var(--mist);
+            font-size: 0.82rem;
+        }
+
+        section {
+            margin-bottom: 34px;
+        }
+
+        .section-title {
+            font-family: 'Baloo 2', sans-serif;
+            font-size: 1.8rem;
+            margin-bottom: 6px;
+        }
+
+        .section-kicker {
+            color: var(--mist);
+            margin-bottom: 16px;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+
+        .step {
+            background: rgba(4, 36, 51, 0.55);
+            border: 1px solid rgba(231, 247, 251, 0.14);
+            border-radius: 18px;
+            padding: 16px;
+        }
+
+        .step em {
+            display: block;
+            font-style: normal;
+            font-family: 'Baloo 2', sans-serif;
+            color: var(--kelp);
+            font-size: 0.95rem;
+            margin-bottom: 6px;
+        }
+
+        .step strong {
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .step p {
+            color: var(--mist);
+            font-size: 0.92rem;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .tile {
+            background: linear-gradient(180deg, rgba(14, 90, 112, 0.55), rgba(4, 36, 51, 0.72));
+            border: 1px solid rgba(46, 196, 182, 0.22);
+            border-radius: 20px;
+            padding: 18px 16px 16px;
+        }
+
+        .tile h3 {
+            font-family: 'Baloo 2', sans-serif;
+            font-size: 1.15rem;
+            margin-bottom: 6px;
+        }
+
+        .tile p {
+            color: var(--mist);
+            font-size: 0.94rem;
+        }
+
+        .banner {
+            display: flex;
+            justify-content: space-between;
+            gap: 18px;
+            align-items: center;
+            background: rgba(255, 111, 97, 0.12);
+            border: 1px solid rgba(255, 111, 97, 0.35);
+            border-radius: 22px;
+            padding: 20px 22px;
+        }
+
+        .banner h2 {
+            font-family: 'Baloo 2', sans-serif;
+            font-size: 1.45rem;
+            margin-bottom: 4px;
+        }
+
+        .banner p {
+            color: var(--mist);
+            max-width: 40rem;
+        }
+
+        footer {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            padding-top: 8px;
+            color: var(--mist);
+            font-size: 0.9rem;
+        }
+
+        footer a {
+            color: var(--sand);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 800px) {
+            .hero,
+            .steps,
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .banner {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .bubbles span {
+                animation: none;
+                opacity: 0.35;
+            }
+
+            .store:hover {
+                transform: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="sea">
+        <div class="rays" aria-hidden="true"></div>
+        <div class="bubbles" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+
+        <div class="wrap">
+            <header class="top">
+                <div class="brand">
+                    <div class="mark" aria-hidden="true">
+                        <svg viewBox="0 0 32 32" fill="none">
+                            <path d="M6 16c4-6 10-8 16-6 1 2 1 5-1 7 2 1 3 3 3 5-6 1-12-1-16-6h-2l2-3-2-3h0z" fill="#f4c95d"/>
+                            <circle cx="20.5" cy="13" r="1.2" fill="#042433"/>
+                            <path d="M22 10c3 1 6 0 8-2-2 4-5 6-8 6" stroke="#2ec4b6" stroke-width="1.6" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    Ocean Catch Mania
+                </div>
+                <a class="quiet" href="privacy.html">Privacy</a>
+            </header>
+
+            <section class="hero">
+                <div>
+                    <p class="eyebrow">Arcade fishing adventure</p>
+                    <h1>Cast, scoop, and beat the reef.</h1>
+                    <p class="lede">Ocean Catch Mania is a bright underwater arcade game built for short rounds. Drop a hook, switch to a net, dodge sharks, and haul in colorful sea creatures before the timer runs out.</p>
+                    <div class="chips">
+                        <span class="chip">Free</span>
+                        <span class="chip">Family</span>
+                        <span class="chip">Ages 4+</span>
+                        <span class="chip">Ad-free</span>
+                        <span class="chip">iPhone &amp; iPad</span>
+                    </div>
+                    <a class="store" href="https://apps.apple.com/us/app/ocean-catch-mania/id1550784605?uo=4" target="_blank" rel="noopener noreferrer">Download on the App Store</a>
+                </div>
+                <aside class="hero-card">
+                    <h2>Quick sessions, real timing</h2>
+                    <p>Each round is easy to start and hard to perfect. Aim matters, and so does the moment you commit.</p>
+                    <div class="stat-row">
+                        <div class="stat"><b>2 styles</b><span>Hook or net</span></div>
+                        <div class="stat"><b>No account</b><span>Play right away</span></div>
+                        <div class="stat"><b>Tap play</b><span>Made for mobile</span></div>
+                        <div class="stat"><b>iOS 15+</b><span>English</span></div>
+                    </div>
+                </aside>
+            </section>
+
+            <section>
+                <h2 class="section-title">How a round works</h2>
+                <p class="section-kicker">Four beats, then you chase a better score.</p>
+                <div class="steps">
+                    <article class="step">
+                        <em>01</em>
+                        <strong>Choose your gear</strong>
+                        <p>Cast the hook for a precise catch, or drop the net when you want to scoop several fish at once.</p>
+                    </article>
+                    <article class="step">
+                        <em>02</em>
+                        <strong>Beat the clock</strong>
+                        <p>Sea creatures drift through the level. Time the tap and clear them before the round ends.</p>
+                    </article>
+                    <article class="step">
+                        <em>03</em>
+                        <strong>Read the water</strong>
+                        <p>Sharks punish a sloppy move. Octopus ink breaks your rhythm. Jellyfish can drop a surprise reward.</p>
+                    </article>
+                    <article class="step">
+                        <em>04</em>
+                        <strong>Bank the haul</strong>
+                        <p>Collect coins, unlock more sea life, and come back for a cleaner run.</p>
+                    </article>
+                </div>
+            </section>
+
+            <section>
+                <h2 class="section-title">What you will find underwater</h2>
+                <p class="section-kicker">A compact arcade loop with a few wild interruptions.</p>
+                <div class="grid">
+                    <article class="tile">
+                        <h3>Hook mode</h3>
+                        <p>Aim a single cast and pick off bright fish one careful catch at a time.</p>
+                    </article>
+                    <article class="tile">
+                        <h3>Net mode</h3>
+                        <p>Switch tactics and capture a cluster of creatures to build score faster.</p>
+                    </article>
+                    <article class="tile">
+                        <h3>Shark encounters</h3>
+                        <p>Sharks add risk. Good timing keeps the round alive; a rushed tap does not.</p>
+                    </article>
+                    <article class="tile">
+                        <h3>Octopus ink</h3>
+                        <p>Ink events interrupt the action and force you to recover mid-catch.</p>
+                    </article>
+                    <article class="tile">
+                        <h3>Jellyfish treasures</h3>
+                        <p>Treasure moments surface without warning and hand you a bonus if you take them.</p>
+                    </article>
+                    <article class="tile">
+                        <h3>Coins and creatures</h3>
+                        <p>Spend the run gathering coins and opening up more of the reef’s sea life.</p>
+                    </article>
+                </div>
+            </section>
+
+            <section class="banner">
+                <div>
+                    <h2>A cleaner, ad-free game</h2>
+                    <p>The current version removes advertising SDKs, interstitial ads, and rewarded videos. There is no sign-in wall. Open the app, hit the water, and play.</p>
+                </div>
+                <a class="store" href="https://apps.apple.com/us/app/ocean-catch-mania/id1550784605?uo=4" target="_blank" rel="noopener noreferrer">Get it on the App Store</a>
+            </section>
+
+            <footer>
+                <span>Ocean Catch Mania · Family arcade fishing</span>
+                <a href="privacy.html">Privacy Policy</a>
+            </footer>
+        </div>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy – Ocean Catch Mania</title>
+    <meta name="description" content="Privacy policy for Ocean Catch Mania, an ad-free arcade fishing game that can be played without an account.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --deep: #042433;
+            --abyss: #021820;
+            --foam: #e7f7fb;
+            --mist: #b7dbe6;
+            --sand: #f4c95d;
+            --coral: #ff6f61;
+            --kelp: #2ec4b6;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--foam);
+            background:
+                radial-gradient(ellipse 70% 40% at 100% 0%, rgba(46, 196, 182, 0.16), transparent 50%),
+                linear-gradient(180deg, #063246 0%, #042433 40%, #021820 100%);
+            min-height: 100vh;
+            line-height: 1.65;
+        }
+
+        .page {
+            max-width: 880px;
+            margin: 0 auto;
+            padding: 28px 20px 72px;
+        }
+
+        .mast {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 28px;
+        }
+
+        .mast a {
+            color: var(--sand);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .mast a:hover {
+            text-decoration: underline;
+        }
+
+        .wordmark {
+            font-family: 'Baloo 2', sans-serif;
+            font-weight: 700;
+            color: var(--foam);
+        }
+
+        .sheet {
+            background: rgba(7, 48, 68, 0.78);
+            border: 1px solid rgba(183, 219, 230, 0.16);
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+        }
+
+        .sheet-head {
+            padding: 32px 32px 24px;
+            background:
+                linear-gradient(120deg, rgba(14, 124, 153, 0.55), rgba(4, 36, 51, 0.2) 55%),
+                linear-gradient(180deg, #0c627c, #08485c);
+            border-bottom: 1px solid rgba(231, 247, 251, 0.12);
+        }
+
+        .kicker {
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--sand);
+            margin-bottom: 8px;
+        }
+
+        h1 {
+            font-family: 'Baloo 2', sans-serif;
+            font-size: clamp(2rem, 4vw, 2.8rem);
+            line-height: 1.05;
+            margin-bottom: 10px;
+        }
+
+        .sheet-head p {
+            color: var(--mist);
+            max-width: 38rem;
+        }
+
+        .date {
+            margin-top: 14px;
+            font-size: 0.9rem;
+            color: var(--foam);
+            font-weight: 600;
+        }
+
+        .facts {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1px;
+            background: rgba(231, 247, 251, 0.12);
+        }
+
+        .fact {
+            background: #063246;
+            padding: 18px 20px;
+        }
+
+        .fact strong {
+            display: block;
+            font-family: 'Baloo 2', sans-serif;
+            font-size: 1.15rem;
+            margin-bottom: 4px;
+        }
+
+        .fact span {
+            color: var(--mist);
+            font-size: 0.9rem;
+        }
+
+        .blocks {
+            padding: 8px 12px 20px;
+        }
+
+        .block {
+            display: grid;
+            grid-template-columns: 92px 1fr;
+            gap: 8px;
+            padding: 20px 16px;
+            border-bottom: 1px solid rgba(183, 219, 230, 0.1);
+        }
+
+        .block:last-child {
+            border-bottom: none;
+        }
+
+        .depth {
+            font-family: 'Baloo 2', sans-serif;
+            color: var(--kelp);
+            font-size: 0.95rem;
+            padding-top: 4px;
+        }
+
+        h2 {
+            font-family: 'Baloo 2', sans-serif;
+            font-size: 1.28rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .block p + p {
+            margin-top: 10px;
+        }
+
+        .block p,
+        .block li {
+            color: var(--mist);
+        }
+
+        .block ul {
+            margin: 10px 0 0;
+            padding-left: 18px;
+        }
+
+        .block li + li {
+            margin-top: 6px;
+        }
+
+        .block a {
+            color: var(--sand);
+            font-weight: 600;
+        }
+
+        .end {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 18px;
+            color: var(--mist);
+            font-size: 0.92rem;
+        }
+
+        .end a {
+            color: var(--sand);
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .end a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 700px) {
+            .facts,
+            .block {
+                grid-template-columns: 1fr;
+            }
+
+            .sheet-head,
+            .fact {
+                padding: 22px 18px;
+            }
+
+            .depth {
+                padding-top: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page">
+        <header class="mast">
+            <a class="wordmark" href="index.html">Ocean Catch Mania</a>
+            <a href="index.html">Game overview</a>
+        </header>
+
+        <article class="sheet">
+            <header class="sheet-head">
+                <p class="kicker">Privacy policy</p>
+                <h1>How Ocean Catch Mania treats your information</h1>
+                <p>This policy covers the arcade fishing game and these static product pages. It is written for players and families, and it matches the ad-free game described on the App Store.</p>
+                <p class="date">Effective November 30, 2026</p>
+            </header>
+
+            <div class="facts">
+                <div class="fact">
+                    <strong>No sign-in</strong>
+                    <span>Rounds start without an account.</span>
+                </div>
+                <div class="fact">
+                    <strong>No ad SDKs</strong>
+                    <span>The current build is described as ad-free.</span>
+                </div>
+                <div class="fact">
+                    <strong>Data not collected</strong>
+                    <span>That is the App Store privacy label.</span>
+                </div>
+            </div>
+
+            <div class="blocks">
+                <section class="block">
+                    <div class="depth">Reef 01</div>
+                    <div>
+                        <h2>Scope of this policy</h2>
+                        <p>Ocean Catch Mania is a Family-category arcade game for iPhone, iPad, and other devices listed on its App Store page. This document explains the privacy posture of the game and of this website. It does not govern Apple ID, iCloud, Screen Time, or payment systems, which belong to Apple.</p>
+                    </div>
+                </section>
+
+                <section class="block">
+                    <div class="depth">Reef 02</div>
+                    <div>
+                        <h2>Play starts on the device</h2>
+                        <p>You do not register a player name, email address, or social login to fish. Hook mode, net mode, coin totals, and unlocked sea creatures are part of the on-device game. The publisher does not operate a player account system for this title.</p>
+                    </div>
+                </section>
+
+                <section class="block">
+                    <div class="depth">Reef 03</div>
+                    <div>
+                        <h2>Progress stays with the game install</h2>
+                        <p>A normal session stores what the round needs in order to continue: score progress, collected coins, and which sea life you have opened. That information is kept with the app on your device so the next session can resume. This policy does not describe cloud saves, friend lists, or online leaderboards, because those features are not part of the current game.</p>
+                        <p>Uninstalling the app, or clearing it through your device settings, removes that local progress along with the install. The publisher does not keep a separate copy of your runs.</p>
+                    </div>
+                </section>
+
+                <section class="block">
+                    <div class="depth">Reef 04</div>
+                    <div>
+                        <h2>Advertising and identifiers</h2>
+                        <p>The App Store release notes for the current version state that advertising SDKs and rewarded video ads were removed, and that gameplay no longer asks you to watch a video for a free-game reward. The game is offered as ad-free: no interstitial ads and no rewarded-video interruptions.</p>
+                        <p>These web pages are static. They do not embed ad units, tracking pixels, or analytics tags, and they do not ask you to submit a form.</p>
+                    </div>
+                </section>
+
+                <section class="block">
+                    <div class="depth">Reef 05</div>
+                    <div>
+                        <h2>App Store privacy label</h2>
+                        <p>Apple’s product page for Ocean Catch Mania shows <strong>Data Not Collected</strong>. The listing states that the developer does not collect any data from this app. Apple also notes that practices can differ depending on the features you use or your age, and that the store page is the place to review the current label.</p>
+                        <p>If a later version changes how the game works, the updated App Store privacy details should be read together with any revision of this page.</p>
+                    </div>
+                </section>
+
+                <section class="block">
+                    <div class="depth">Reef 06</div>
+                    <div>
+                        <h2>Downloads, updates, and payments</h2>
+                        <p>The game is free on the App Store. Apple processes the download, later updates, and any purchase flow that Apple’s storefront may offer. The publisher of Ocean Catch Mania does not receive your Apple ID password and does not run Apple’s billing system. Apple’s own privacy policy explains how Apple handles store and device data.</p>
+                    </div>
+                </section>
+
+                <section class="block">
+                    <div class="depth">Reef 07</div>
+                    <div>
+                        <h2>Families and the 4+ rating</h2>
+                        <p>Ocean Catch Mania is rated 4+. It is a timed fishing arcade with colorful creatures, shark hazards, and short levels. It is suitable to hand to a child as a casual game, with a parent deciding what is installed.</p>
+                        <ul>
+                            <li>No account is required, so a child is not asked to create a profile inside the game.</li>
+                            <li>The current version is presented without advertising SDKs or rewarded ads.</li>
+                            <li>Parents can limit installs and purchases with Apple Screen Time and Family Sharing.</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <section class="block">
+                    <div class="depth">Reef 08</div>
+                    <div>
+                        <h2>Device settings you control</h2>
+                        <p>iOS and iPadOS can collect diagnostics or analytics under settings you choose with Apple. Those switches are outside the game. Ocean Catch Mania does not request contacts, photos, location, microphone, or camera access in order to play a round.</p>
+                    </div>
+                </section>
+
+                <section class="block">
+                    <div class="depth">Reef 09</div>
+                    <div>
+                        <h2>When this page changes</h2>
+                        <p>The date under the title is the version of this policy. If the game’s data practices change in a material way, this page will be replaced with a new explanation and a new date. The App Store listing remains the public summary attached to the download.</p>
+                    </div>
+                </section>
+
+                <section class="block">
+                    <div class="depth">Reef 10</div>
+                    <div>
+                        <h2>Questions</h2>
+                        <p>Privacy questions about Ocean Catch Mania can be sent through the support options on the game’s App Store page. This site does not list a personal email address or a personal website.</p>
+                        <p><a href="https://apps.apple.com/us/app/ocean-catch-mania/id1550784605?uo=4" target="_blank" rel="noopener noreferrer">Open Ocean Catch Mania on the App Store</a></p>
+                    </div>
+                </section>
+            </div>
+        </article>
+
+        <footer class="end">
+            <span>Ocean Catch Mania · Privacy policy</span>
+            <a href="index.html">Back to the game</a>
+        </footer>
+    </div>
+</body>
+
+</html>
